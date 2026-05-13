@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AskMyNotes</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-50 min-h-screen flex flex-col items-center py-12 px-4">
+
+  <!-- Main Container -->
+  <div class="w-full max-w-2xl bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+
+    <!-- Header -->
+    <header class="text-center mb-8">
+      <h1 class="text-4xl font-extrabold text-slate-900 mb-2">
+        AskMyNotes
+      </h1>
+
+      <p class="text-slate-500">
+        Upload a PDF. Ask a question. Get a grounded answer.
+      </p>
+    </header>
+
+    <!-- Main -->
+    <main class="flex flex-col gap-8">
+
+      <!-- Upload Section -->
+      <section class="space-y-3">
+
+        <label
+          for="pdf-input"
+          class="block text-sm font-medium text-slate-700"
+        >
+          Upload your notes (PDF)
+        </label>
+
+        <input
+          type="file"
+          id="pdf-input"
+          accept="application/pdf"
+          class="block w-full text-sm text-slate-500
+                 file:mr-4
+                 file:py-2
+                 file:px-4
+                 file:rounded-full
+                 file:border-0
+                 file:text-sm
+                 file:font-semibold
+                 file:bg-slate-100
+                 file:text-slate-700
+                 hover:file:bg-slate-200
+                 transition
+                 cursor-pointer"
+        >
+
+        <p
+          id="upload-status"
+          class="text-xs text-slate-400"
+        >
+          No file uploaded yet.
+        </p>
+
+      </section>
+
+      <!-- Question Section -->
+      <section class="space-y-3">
+
+        <label
+          for="question"
+          class="block text-sm font-medium text-slate-700"
+        >
+          Your question
+        </label>
+
+        <textarea
+          id="question"
+          rows="3"
+          placeholder="What do my notes say about..."
+          class="block w-full p-3 border border-slate-300 rounded-lg
+                 focus:ring-2
+                 focus:ring-blue-500
+                 focus:border-transparent
+                 outline-none
+                 transition"
+        ></textarea>
+
+        <div class="flex items-center justify-between">
+
+          <p
+            id="status"
+            class="text-xs text-slate-400"
+          ></p>
+
+          <button
+            id="ask-btn"
+            type="button"
+            class="bg-blue-600 text-white py-2 px-6 rounded-lg
+                   font-medium hover:bg-blue-700 transition
+                   shadow-sm active:scale-95"
+          >
+            Submit
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- Answer Section -->
+      <section class="space-y-3">
+
+        <label class="block text-sm font-medium text-slate-700">
+          Answer
+        </label>
+
+        <!-- Meta Pills -->
+        <div class="flex gap-2">
+
+          <p
+            id="qtype-pill"
+            hidden
+            class="px-2 py-1 rounded text-xs bg-slate-200 text-slate-700"
+          ></p>
+
+          <p
+            id="tool-pill"
+            hidden
+            class="px-2 py-1 rounded text-xs bg-slate-200 text-slate-700"
+          ></p>
+
+        </div>
+
+        <!-- Answer Box -->
+        <div
+          id="answer"
+          hidden
+          class="p-4 bg-slate-50 border border-slate-200 rounded-lg
+                 min-h-[100px] text-slate-600"
+        >
+
+          <h2 class="text-lg font-semibold mb-3">
+            Answer
+          </h2>
+
+          <p id="answer-text">
+            Your answer will appear here...
+          </p>
+
+        </div>
+
+        <!-- Sources -->
+        <details
+          id="sources"
+          hidden
+          class="mt-4 text-sm text-slate-600"
+        >
+
+          <summary class="cursor-pointer">
+            Sources
+          </summary>
+
+          <ul
+            id="sources-list"
+            class="list-disc pl-6 mt-2 space-y-2"
+          ></ul>
+
+        </details>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-8 text-slate-400 text-xs">
+    <p>Built in the AI Engineering Bootcamp.</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+
+</body>
+</html>
