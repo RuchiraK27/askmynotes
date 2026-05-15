@@ -1,4 +1,20 @@
-document.addEventListener("DOMContentLoaded", () => {
+  document.addEventListener("DOMContentLoaded", () => {
+  const question   = document.querySelector("#question");
+  const askBtn     = document.querySelector("#ask-btn");
+  const status     = document.querySelector("#status");
+  const answer     = document.querySelector("#answer");
+  const answerText = document.querySelector("#answer-text");
+  const typePill   = document.querySelector("#type-pill");
+  const toolPill   = document.querySelector("#tool-pill");
+} 
+ //upload file code
+ const pdfInput = document.querySelector("#pdf-input");
+ const uploadStatus = document.querySelector("#upload-status");
+
+ pdfInput.addEventListener("change", handleUpload);
+ 
+   const file = pdfInput.files[0];
+DOMContentLoaded", () => {
   const pdfInput = document.getElementById("pdf-input");
   const uploadStatus = document.getElementById("upload-status");
 
